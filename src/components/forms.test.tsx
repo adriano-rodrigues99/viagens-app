@@ -177,6 +177,28 @@ describe("⌘K", () => {
     expect(screen.getByLabelText("Para")).toHaveValue("Rio de Janeiro · RIO");
   });
 
+  it("'cruzeiro' cria monitor de cruzeiro sem virar busca de lugar", async () => {
+    render(<App />);
+    await screen.findByText("Pra onde você quer ir?");
+    fireEvent.keyDown(window, { key: "k", metaKey: true });
+    const input = screen.getByRole("combobox", { name: "Buscar" });
+    fireEvent.change(input, { target: { value: "cruzeiros em fevereiro" } });
+    const opts = screen.getAllByRole("option");
+    expect(opts[0]).toHaveTextContent("Monitorar cruzeiro");
+    expect(opts.some((o) => /Monitorar FLN/.test(o.textContent ?? ""))).toBe(false); // não vira busca de lugar
+    fireEvent.keyDown(input, { key: "Enter" });
+    expect(screen.getByRole("heading", { name: "Novo monitor" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Cruzeiro" })).toHaveAttribute("aria-pressed", "true");
+  });
+
+  it("Ações: Novo monitor de hospedagem abre o formulário de hospedagem", async () => {
+    render(<App />);
+    await screen.findByText("Pra onde você quer ir?");
+    fireEvent.keyDown(window, { key: "k", metaKey: true });
+    fireEvent.click(screen.getByRole("option", { name: "Novo monitor de hospedagem" }));
+    expect(screen.getByRole("button", { name: "Hospedagem" })).toHaveAttribute("aria-pressed", "true");
+  });
+
   it("Ações: Atualizar tudo chama refresh de todos; Esc fecha", async () => {
     render(<App />);
     await screen.findByText("Pra onde você quer ir?");

@@ -16,6 +16,9 @@ export function hotelQuery(q: string): string | null {
     .replace(/ (D[aeo]s?|E) /g, (w) => w.toLowerCase()) : null;
 }
 
+/** "cruzeiro", "cruzeiros em fevereiro" → true. */
+export const isCruiseQuery = (q: string) => /^cruzeiros?(\s|$)/i.test(q.trim());
+
 const airportsOf = (p: Place) => (CITY_AIRPORTS[p.code] ?? []).map(place).filter((x): x is Place => !!x);
 
 /** ⌘K: cria monitor a partir do texto ("floripa rio"), acha os que já existem e roda ações. */
@@ -45,13 +48,21 @@ export default function CommandPalette({ sidebar, initialQuery = "", onCreate, o
 
   const n = norm(q);
   const hotelPlace = hotelQuery(q);
-  const route = n && !hotelPlace ? parseRoute(q) : null;
+  const cruise = isCruiseQuery(q);
+  const route = n && !hotelPlace && !cruise ? parseRoute(q) : null;
   const items: Item[] = [];
   if (hotelPlace) items.push({
     key: "c-hotel", group: "CRIAR", run: () => onCreate({ kind: "hotel", place: hotelPlace }),
     body: <>
       <Plus size={18} strokeWidth={1.5} className="palette-plus" aria-hidden />
       <div className="palette-text"><p className="palette-title strong">Monitorar hospedagem em {hotelPlace}</p><p className="palette-sub">Google Hotels · por noite</p></div>
+    </>,
+  });
+  if (cruise) items.push({
+    key: "c-cruise", group: "CRIAR", run: () => onCreate({ kind: "cruise" }),
+    body: <>
+      <Plus size={18} strokeWidth={1.5} className="palette-plus" aria-hidden />
+      <div className="palette-text"><p className="palette-title strong">Monitorar cruzeiro</p><p className="palette-sub">MSC e Costa · por cabine</p></div>
     </>,
   });
   const create = (from: Place, to: Place, sub: string, main = false) => items.push({
@@ -67,7 +78,7 @@ export default function CommandPalette({ sidebar, initialQuery = "", onCreate, o
     const detail = airports.length ? airports.map(shortName).join(" e ") : to.kind === "airport" ? shortName(to) : "";
     create(from, to, `${from.city} → ${to.city}${detail ? ` · ${detail}` : ""}`, true);
     airports.forEach((a) => create(from, a, `só ${shortName(a)}`));
-  } else if (n && !hotelPlace) {
+  } else if (n && !hotelPlace && !cruise) {
     const fln = place("FLN")!;
     search(q, 4).filter((p) => p !== fln).forEach((p, i) => create(fln, p, p.kind === "city" ? `${p.city} · todos` : `${p.city} · ${shortName(p)}`, i === 0));
   }
@@ -83,10 +94,12 @@ export default function CommandPalette({ sidebar, initialQuery = "", onCreate, o
         </>,
       }));
   }
-  const action = (key: string, text: string, kbd: string, run: () => void) =>
-    items.push({ key, group: "AÇÕES", run, body: <><span className="palette-text palette-title">{text}</span><kbd className="palette-kbd">{kbd}</kbd></> });
+  const action = (key: string, text: string, kbd: string | null, run: () => void) =>
+    items.push({ key, group: "AÇÕES", run, body: <><span className="palette-text palette-title">{text}</span>{kbd && <kbd className="palette-kbd">{kbd}</kbd>}</> });
   action("refresh", "Atualizar tudo agora", "⌘R", onRefreshAll);
   action("trip", "Nova viagem", "⌘⇧N", onNewTrip);
+  if (!cruise) action("cruise", "Novo monitor de cruzeiro", null, () => onCreate({ kind: "cruise" }));
+  if (!hotelPlace) action("hotel", "Novo monitor de hospedagem", null, () => onCreate({ kind: "hotel" }));
 
   const cur = Math.min(active, items.length - 1);
   const onKeyDown = (e: React.KeyboardEvent) => {
@@ -103,7 +116,7 @@ export default function CommandPalette({ sidebar, initialQuery = "", onCreate, o
         <Search size={20} strokeWidth={1.5} aria-hidden className="muted" />
         <input
           autoFocus role="combobox" aria-label="Buscar" aria-expanded="true" aria-controls={`${id}-list`} aria-activedescendant={`${id}-${cur}`}
-          placeholder="Pra onde? ex.: floripa rio" value={q} onChange={(e) => { setQ(e.target.value); setActive(0); }} onKeyDown={onKeyDown}
+          placeholder="Pra onde? ex.: floripa rio · hotel lisboa · cruzeiro" value={q} onChange={(e) => { setQ(e.target.value); setActive(0); }} onKeyDown={onKeyDown}
         />
         <kbd className="palette-kbd palette-esc">esc</kbd>
       </label>
