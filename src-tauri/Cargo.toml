@@ -1,6 +1,6 @@
 [package]
 name = "viagens"
-version = "0.1.0"
+version = "0.1.1"
 description = "Monitora preço de passagem, hospedagem e cruzeiro no Mac"
 authors = ["Adriano Rodrigues"]
 edition = "2024"

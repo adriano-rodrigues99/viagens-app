@@ -1,6 +1,6 @@
 # Changelog
 
-## Próxima versão
+## 0.1.1
 
 - Aeroporto de origem nos Ajustes: vem preenchido nos voos novos e deixa digitar só o destino no ⌘K e no `/novo` do Telegram. Antes a origem era sempre Florianópolis.
 - "Buscar ou criar" também cria monitor de cruzeiro e de hospedagem.
