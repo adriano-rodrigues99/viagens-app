@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Estados</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#1F6B73}a:hover{color:#144B51}
+.num{font-variant-numeric:tabular-nums}
+</style>
+</helmet>
+<div style="width:1200px;height:760px;box-sizing:border-box;padding:32px;background:#F7F2EA;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text',system-ui,sans-serif;color:#26211C;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px">
+
+<section style="display:flex;flex-direction:column;gap:10px">
+<p style="margin:0;font-size:11px;font-weight:500;letter-spacing:0.04em;color:#6B6258">VAZIO · PRIMEIRA VEZ QUE ABRE</p>
+<div style="flex:1;border-radius:16px;background:#FFFDF9;border:1px solid rgba(38,33,28,0.12);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center">
+<div aria-hidden="true" style="position:relative;width:96px;height:56px"><span style="position:absolute;left:24px;top:8px;width:48px;height:24px;border-radius:48px 48px 0 0;background:#D9895B"></span><span style="position:absolute;left:0;right:0;bottom:0;height:24px;border-radius:6px;background:#1F6B73"></span></div>
+<h2 style="margin:0;font-family:ui-serif,'New York',Georgia,serif;font-size:20px;line-height:26px;font-weight:600">Pra onde você quer ir?</h2>
+<p style="margin:0;max-width:300px;font-size:14px;line-height:20px;color:#6B6258">Crie um monitor de passagem ou cruzeiro. O app checa a cada 2h e só avisa quando o preço mexe.</p>
+<button style="height:36px;padding:0 16px;border:0;border-radius:10px;background:#1F6B73;font:inherit;font-size:14px;font-weight:500;color:#FFFFFF">Criar primeiro monitor</button>
+<p style="margin:0;font-size:12px;color:#6B6258">ou aperte ⌘K e digite "floripa rio"</p></div>
+</section>
+
+<section style="display:flex;flex-direction:column;gap:10px">
+<p style="margin:0;font-size:11px;font-weight:500;letter-spacing:0.04em;color:#6B6258">VIAGEM SEM MONITORES</p>
+<div style="flex:1;border-radius:16px;background:#FFFDF9;border:1px dashed rgba(38,33,28,0.24);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;text-align:center">
+<p style="margin:0;font-size:17px;font-weight:600">Argentina · março ainda está vazia</p>
+<p style="margin:0;max-width:320px;font-size:14px;line-height:20px;color:#6B6258">Adicione o voo e, quando chegar a fase 2, o hotel. Cada um aparece aqui com o preço de hoje.</p>
+<div style="display:flex;gap:8px"><button style="height:34px;padding:0 14px;border:0;border-radius:10px;background:#1F6B73;font:inherit;font-size:14px;font-weight:500;color:#FFFFFF">Adicionar voo</button>
+<button style="height:34px;padding:0 14px;border:1px solid rgba(38,33,28,0.12);border-radius:10px;background:#FFFDF9;font:inherit;font-size:14px;color:#26211C">Adicionar cruzeiro</button></div></div>
+</section>
+
+<section style="grid-column:span 2;display:flex;flex-direction:column;gap:10px">
+<p style="margin:0;font-size:11px;font-weight:500;letter-spacing:0.04em;color:#6B6258">LINHA DE MONITOR · CARREGANDO, ERRO, ESGOTADO, PRIMEIRA COTAÇÃO</p>
+<div style="background:#FFFDF9;border:1px solid rgba(38,33,28,0.12);border-radius:16px">
+
+<div style="display:flex;align-items:center;gap:16px;padding:16px 20px;border-bottom:1px solid rgba(38,33,28,0.08)">
+<div style="flex:1"><p class="num" style="margin:0;font-size:22px;line-height:28px;font-weight:600;letter-spacing:0.02em">FLN → GIG</p><p style="margin:2px 0 0;font-size:13px;color:#6B6258">06 → 10/05 · buscando no Google Flights…</p></div>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B6258" stroke-width="1.5" aria-label="Atualizando" role="img"><path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5"/></svg>
+<div style="text-align:right;width:110px"><p class="num" style="margin:0;font-size:22px;line-height:28px;font-weight:600;color:#6B6258">R$ 740</p><p style="margin:0;font-size:11px;color:#6B6258">preço anterior</p></div></div>
+
+<div style="display:flex;align-items:center;gap:16px;padding:16px 20px;border-bottom:1px solid rgba(38,33,28,0.08)">
+<div style="flex:1"><p class="num" style="margin:0;font-size:22px;line-height:28px;font-weight:600;letter-spacing:0.02em">FLN → SDU</p><p style="margin:2px 0 0;font-size:13px;color:#B23A2E">Não deu pra falar com o Google Flights. Tento de novo às 17h30.</p></div>
+<button style="height:30px;padding:0 12px;border:1px solid rgba(38,33,28,0.12);border-radius:8px;background:#FFFDF9;font:inherit;font-size:13px;color:#26211C">Tentar agora</button>
+<div style="text-align:right;width:110px"><p class="num" style="margin:0;font-size:22px;line-height:28px;font-weight:600">R$ 735</p><p style="margin:0;font-size:11px;color:#6B6258">de ontem 21h30</p></div></div>
+
+<div style="display:flex;align-items:center;gap:16px;padding:16px 20px;border-bottom:1px solid rgba(38,33,28,0.08)">
+<div style="flex:1"><p style="margin:0;font-size:17px;line-height:24px;font-weight:600">MSC Seaview · Vista para o mar</p><p style="margin:2px 0 0;font-size:13px;color:#6B6258">Balneário Camboriú · 7 noites · fevereiro</p></div>
+<span style="font-size:12px;font-weight:600;padding:3px 8px;border-radius:6px;background:#F2EBE1;color:#6B6258">esgotado</span>
+<div style="text-align:right;width:110px"><p style="margin:0;font-size:15px;color:#6B6258">sem preço</p><p style="margin:0;font-size:11px;color:#6B6258">avisa se voltar</p></div></div>
+
+<div style="display:flex;align-items:center;gap:16px;padding:16px 20px">
+<div style="flex:1"><p class="num" style="margin:0;font-size:22px;line-height:28px;font-weight:600;letter-spacing:0.02em">FLN → SSA</p><p style="margin:2px 0 0;font-size:13px;color:#6B6258">18 → 24/02 · Gol · 1 parada em BSB</p></div>
+<span style="font-size:12px;font-weight:600;padding:3px 8px;border-radius:6px;background:#F2EBE1;color:#26211C">1ª cotação</span>
+<div style="text-align:right;width:110px"><p class="num" style="margin:0;font-size:22px;line-height:28px;font-weight:600">R$ 1.038</p><p style="margin:0;font-size:11px;color:#6B6258">por pessoa</p></div></div>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1200,"height":760}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

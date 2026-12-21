@@ -1,0 +1,77 @@
+{
+ "data": {
+  "itinerary": {
+   "content": {
+    "additionalInfoLabel": null,
+    "days": [
+     {
+      "name": "Itajaí, Brasil",
+      "date": "2027-02-14",
+      "isSeaDay": false,
+      "portCode": "ITJ",
+      "arrivalTime": "-",
+      "departureTime": "17:00"
+     },
+     {
+      "name": "Ilhabela, Brasil",
+      "date": "2027-02-15",
+      "isSeaDay": false,
+      "portCode": "ILB",
+      "arrivalTime": "09:00",
+      "departureTime": "18:00"
+     },
+     {
+      "name": "Rio de Janeiro, Brasil",
+      "date": "2027-02-16",
+      "isSeaDay": false,
+      "portCode": "RIO",
+      "arrivalTime": "08:00",
+      "departureTime": "18:00"
+     },
+     {
+      "name": "Búzios, Brasil",
+      "date": "2027-02-17",
+      "isSeaDay": false,
+      "portCode": "BZC",
+      "arrivalTime": "08:00",
+      "departureTime": "18:00"
+     },
+     {
+      "name": "Ilha Grande, Brasil",
+      "date": "2027-02-18",
+      "isSeaDay": false,
+      "portCode": "IDR",
+      "arrivalTime": "08:00",
+      "departureTime": "18:00"
+     },
+     {
+      "name": "SEADAY",
+      "date": "2027-02-19",
+      "isSeaDay": true,
+      "portCode": "SEADAY",
+      "arrivalTime": "08:00",
+      "departureTime": "18:00"
+     },
+     {
+      "name": "Paranaguá, Brasil",
+      "date": "2027-02-20",
+      "isSeaDay": false,
+      "portCode": "PNG",
+      "arrivalTime": "08:00",
+      "departureTime": "18:00"
+     },
+     {
+      "name": "Itajaí, Brasil",
+      "date": "2027-02-21",
+      "isSeaDay": false,
+      "portCode": "ITJ",
+      "arrivalTime": "08:00",
+      "departureTime": "-"
+     }
+    ],
+    "__typename": "ItineraryResponse"
+   },
+   "__typename": "BaseResponseWithContentOfItineraryResponse"
+  }
+ }
+}

@@ -1,0 +1,408 @@
+{
+ "Cruise": [
+  {
+   "Code": "DI07261219",
+   "Currency": "BRL",
+   "DepDate": "2026-12-19",
+   "ArrDate": "2026-12-26",
+   "Room": {
+    "TypeId": "B",
+    "Availability": "1"
+   },
+   "Fare": {
+    "Code": "PROMO"
+   },
+   "Category": "BV",
+   "PriceInfo": {
+    "Price": "13601.50",
+    "PriceAirAndSea": "0"
+   },
+   "MandatoryFlight": "false",
+   "AirGateway": "",
+   "FlightDirection": ""
+  },
+  {
+   "Code": "DI07261219",
+   "Currency": "BRL",
+   "DepDate": "2026-12-19",
+   "ArrDate": "2026-12-26",
+   "Room": {
+    "TypeId": "I",
+    "Availability": "1"
+   },
+   "Fare": {
+    "Code": "PROMO"
+   },
+   "Category": "IV",
+   "PriceInfo": {
+    "Price": "9929.50",
+    "PriceAirAndSea": "0"
+   },
+   "MandatoryFlight": "false",
+   "AirGateway": "",
+   "FlightDirection": ""
+  },
+  {
+   "Code": "DI07261219",
+   "Currency": "BRL",
+   "DepDate": "2026-12-19",
+   "ArrDate": "2026-12-26",
+   "Room": {
+    "TypeId": "O",
+    "Availability": "1"
+   },
+   "Fare": {
+    "Code": "PROMO"
+   },
+   "Category": "EV",
+   "PriceInfo": {
+    "Price": "11992",
+    "PriceAirAndSea": "0"
+   },
+   "MandatoryFlight": "false",
+   "AirGateway": "",
+   "FlightDirection": ""
+  },
+  {
+   "Code": "DI07270206",
+   "Currency": "BRL",
+   "DepDate": "2027-02-06",
+   "ArrDate": "2027-02-13",
+   "Room": {
+    "TypeId": "B",
+    "Availability": "1"
+   },
+   "Fare": {
+    "Code": "PROMO"
+   },
+   "Category": "BV",
+   "PriceInfo": {
+    "Price": "14728",
+    "PriceAirAndSea": "0"
+   },
+   "MandatoryFlight": "false",
+   "AirGateway": "",
+   "FlightDirection": ""
+  },
+  {
+   "Code": "DI07270206",
+   "Currency": "BRL",
+   "DepDate": "2027-02-06",
+   "ArrDate": "2027-02-13",
+   "Room": {
+    "TypeId": "I",
+    "Availability": "1"
+   },
+   "Fare": {
+    "Code": "PROMO"
+   },
+   "Category": "IV",
+   "PriceInfo": {
+    "Price": "10382.50",
+    "PriceAirAndSea": "0"
+   },
+   "MandatoryFlight": "false",
+   "AirGateway": "",
+   "FlightDirection": ""
+  },
+  {
+   "Code": "DI07270206",
+   "Currency": "BRL",
+   "DepDate": "2027-02-06",
+   "ArrDate": "2027-02-13",
+   "Room": {
+    "TypeId": "O",
+    "Availability": "1"
+   },
+   "Fare": {
+    "Code": "PROMO"
+   },
+   "Category": "EV",
+   "PriceInfo": {
+    "Price": "14024.50",
+    "PriceAirAndSea": "0"
+   },
+   "MandatoryFlight": "false",
+   "AirGateway": "",
+   "FlightDirection": ""
+  },
+  {
+   "Code": "DI07270206",
+   "Currency": "BRL",
+   "DepDate": "2027-02-06",
+   "ArrDate": "2027-02-13",
+   "Room": {
+    "TypeId": "S",
+    "Availability": "1"
+   },
+   "Fare": {
+    "Code": "MYALLINC"
+   },
+   "Category": "S",
+   "PriceInfo": {
+    "Price": "28082.60",
+    "PriceAirAndSea": "0"
+   },
+   "MandatoryFlight": "false",
+   "AirGateway": "",
+   "FlightDirection": ""
+  },
+  {
+   "Code": "DI07270213",
+   "Currency": "BRL",
+   "DepDate": "2027-02-13",
+   "ArrDate": "2027-02-20",
+   "Room": {
+    "TypeId": "B",
+    "Availability": "1"
+   },
+   "Fare": {
+    "Code": "PROMO"
+   },
+   "Category": "BV",
+   "PriceInfo": {
+    "Price": "20615.50",
+    "PriceAirAndSea": "0"
+   },
+   "MandatoryFlight": "false",
+   "AirGateway": "",
+   "FlightDirection": ""
+  },
+  {
+   "Code": "DI07270213",
+   "Currency": "BRL",
+   "DepDate": "2027-02-13",
+   "ArrDate": "2027-02-20",
+   "Room": {
+    "TypeId": "I",
+    "Availability": "1"
+   },
+   "Fare": {
+    "Code": "PROMO"
+   },
+   "Category": "IV",
+   "PriceInfo": {
+    "Price": "11362",
+    "PriceAirAndSea": "0"
+   },
+   "MandatoryFlight": "false",
+   "AirGateway": "",
+   "FlightDirection": ""
+  },
+  {
+   "Code": "DI07270213",
+   "Currency": "BRL",
+   "DepDate": "2027-02-13",
+   "ArrDate": "2027-02-20",
+   "Room": {
+    "TypeId": "O",
+    "Availability": "1"
+   },
+   "Fare": {
+    "Code": "PROMO"
+   },
+   "Category": "EV",
+   "PriceInfo": {
+    "Price": "15704.50",
+    "PriceAirAndSea": "0"
+   },
+   "MandatoryFlight": "false",
+   "AirGateway": "",
+   "FlightDirection": ""
+  },
+  {
+   "Code": "DI07270213",
+   "Currency": "BRL",
+   "DepDate": "2027-02-13",
+   "ArrDate": "2027-02-20",
+   "Room": {
+    "TypeId": "S",
+    "Availability": "1"
+   },
+   "Fare": {
+    "Code": "MYALLINC"
+   },
+   "Category": "S",
+   "PriceInfo": {
+    "Price": "34520.60",
+    "PriceAirAndSea": "0"
+   },
+   "MandatoryFlight": "false",
+   "AirGateway": "",
+   "FlightDirection": ""
+  },
+  {
+   "Code": "DI07270220",
+   "Currency": "BRL",
+   "DepDate": "2027-02-20",
+   "ArrDate": "2027-02-27",
+   "Room": {
+    "TypeId": "B",
+    "Availability": "1"
+   },
+   "Fare": {
+    "Code": "PROMO"
+   },
+   "Category": "BV",
+   "PriceInfo": {
+    "Price": "19694.50",
+    "PriceAirAndSea": "0"
+   },
+   "MandatoryFlight": "false",
+   "AirGateway": "",
+   "FlightDirection": ""
+  },
+  {
+   "Code": "DI07270220",
+   "Currency": "BRL",
+   "DepDate": "2027-02-20",
+   "ArrDate": "2027-02-27",
+   "Room": {
+    "TypeId": "I",
+    "Availability": "1"
+   },
+   "Fare": {
+    "Code": "PROMO"
+   },
+   "Category": "IV",
+   "PriceInfo": {
+    "Price": "9800.50",
+    "PriceAirAndSea": "0"
+   },
+   "MandatoryFlight": "false",
+   "AirGateway": "",
+   "FlightDirection": ""
+  },
+  {
+   "Code": "DI07270220",
+   "Currency": "BRL",
+   "DepDate": "2027-02-20",
+   "ArrDate": "2027-02-27",
+   "Room": {
+    "TypeId": "O",
+    "Availability": "1"
+   },
+   "Fare": {
+    "Code": "PROMO"
+   },
+   "Category": "EV",
+   "PriceInfo": {
+    "Price": "13601.50",
+    "PriceAirAndSea": "0"
+   },
+   "MandatoryFlight": "false",
+   "AirGateway": "",
+   "FlightDirection": ""
+  },
+  {
+   "Code": "DI07270220",
+   "Currency": "BRL",
+   "DepDate": "2027-02-20",
+   "ArrDate": "2027-02-27",
+   "Room": {
+    "TypeId": "S",
+    "Availability": "1"
+   },
+   "Fare": {
+    "Code": "MYALLINC"
+   },
+   "Category": "S",
+   "PriceInfo": {
+    "Price": "33104.60",
+    "PriceAirAndSea": "0"
+   },
+   "MandatoryFlight": "false",
+   "AirGateway": "",
+   "FlightDirection": ""
+  },
+  {
+   "Code": "DI07270227",
+   "Currency": "BRL",
+   "DepDate": "2027-02-27",
+   "ArrDate": "2027-03-06",
+   "Room": {
+    "TypeId": "B",
+    "Availability": "1"
+   },
+   "Fare": {
+    "Code": "PROMO"
+   },
+   "Category": "BV",
+   "PriceInfo": {
+    "Price": "15532",
+    "PriceAirAndSea": "0"
+   },
+   "MandatoryFlight": "false",
+   "AirGateway": "",
+   "FlightDirection": ""
+  },
+  {
+   "Code": "DI07270227",
+   "Currency": "BRL",
+   "DepDate": "2027-02-27",
+   "ArrDate": "2027-03-06",
+   "Room": {
+    "TypeId": "I",
+    "Availability": "1"
+   },
+   "Fare": {
+    "Code": "PROMO"
+   },
+   "Category": "IV",
+   "PriceInfo": {
+    "Price": "11059",
+    "PriceAirAndSea": "0"
+   },
+   "MandatoryFlight": "false",
+   "AirGateway": "",
+   "FlightDirection": ""
+  },
+  {
+   "Code": "DI07270227",
+   "Currency": "BRL",
+   "DepDate": "2027-02-27",
+   "ArrDate": "2027-03-06",
+   "Room": {
+    "TypeId": "O",
+    "Availability": "1"
+   },
+   "Fare": {
+    "Code": "PROMO"
+   },
+   "Category": "EV",
+   "PriceInfo": {
+    "Price": "11992",
+    "PriceAirAndSea": "0"
+   },
+   "MandatoryFlight": "false",
+   "AirGateway": "",
+   "FlightDirection": ""
+  },
+  {
+   "Code": "DI07270227",
+   "Currency": "BRL",
+   "DepDate": "2027-02-27",
+   "ArrDate": "2027-03-06",
+   "Room": {
+    "TypeId": "S",
+    "Availability": "1"
+   },
+   "Fare": {
+    "Code": "MYALLINC"
+   },
+   "Category": "S",
+   "PriceInfo": {
+    "Price": "26722.60",
+    "PriceAirAndSea": "0"
+   },
+   "MandatoryFlight": "false",
+   "AirGateway": "",
+   "FlightDirection": ""
+  }
+ ],
+ "ServiceInfo": {
+  "guid": "194dfc8f-5f45-4dd7-8515-c1f02bc4370e",
+  "startTime": "2026-12-14T21:50:48.95275104Z",
+  "endTime": "2026-12-14T21:50:48.983242558Z"
+ }
+}

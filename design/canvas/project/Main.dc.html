@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Janela principal</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#1F6B73}a:hover{color:#144B51}
+.num{font-variant-numeric:tabular-nums}
+</style>
+</helmet>
+<div style="width:1200px;height:760px;box-sizing:border-box;padding:24px;background:#E9E0D3;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text',system-ui,sans-serif;color:#26211C">
+<div style="height:712px;display:flex;border-radius:12px;overflow:hidden;background:#F7F2EA;box-shadow:0 12px 40px rgba(38,33,28,0.18)">
+
+<aside style="width:240px;flex-shrink:0;box-sizing:border-box;padding:14px 12px;display:flex;flex-direction:column;gap:4px;border-right:1px solid rgba(38,33,28,0.08)">
+<div style="display:flex;gap:8px;padding:2px 4px 14px" aria-hidden="true"><span style="width:12px;height:12px;border-radius:999px;background:#E0675A"></span><span style="width:12px;height:12px;border-radius:999px;background:#E3B341"></span><span style="width:12px;height:12px;border-radius:999px;background:#5FB55C"></span></div>
+<label style="display:flex;align-items:center;gap:8px;height:34px;padding:0 10px;border-radius:10px;background:#F2EBE1;font-size:13px;color:#6B6258;margin-bottom:10px">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+<input placeholder="Buscar ou criar…" style="flex:1;min-width:0;border:0;background:transparent;font:inherit;color:#26211C;outline:none">
+<span style="font-size:11px;color:#6B6258">⌘K</span></label>
+<button style="display:flex;align-items:center;gap:8px;height:34px;padding:0 10px;border:0;border-radius:10px;background:transparent;font:inherit;font-size:14px;color:#26211C;text-align:left">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Resumo 24h<span class="num" style="margin-left:auto;font-size:12px;color:#6B6258">3</span></button>
+<p style="margin:14px 10px 4px;font-size:11px;font-weight:500;letter-spacing:0.04em;color:#6B6258">VIAGENS</p>
+<button style="display:flex;align-items:center;gap:8px;height:34px;padding:0 10px;border:0;border-radius:10px;background:rgba(31,107,115,0.10);font:inherit;font-size:14px;color:#26211C;text-align:left">
+<span style="width:8px;height:8px;border-radius:999px;background:#2C7A57"></span>ESL Rio 2027<span class="num" style="margin-left:auto;font-size:12px;color:#6B6258">4</span></button>
+<button style="display:flex;align-items:center;gap:8px;height:34px;padding:0 10px;border:0;border-radius:10px;background:transparent;font:inherit;font-size:14px;color:#26211C;text-align:left">
+<span style="width:8px;height:8px;border-radius:999px;background:#9C4425"></span>Argentina · março<span class="num" style="margin-left:auto;font-size:12px;color:#6B6258">2</span></button>
+<button style="display:flex;align-items:center;gap:8px;height:34px;padding:0 10px;border:0;border-radius:10px;background:transparent;font:inherit;font-size:14px;color:#26211C;text-align:left">
+<span style="width:8px;height:8px;border-radius:999px;background:#E9E0D3"></span>Bolívia e Colômbia<span class="num" style="margin-left:auto;font-size:12px;color:#6B6258">6</span></button>
+<p style="margin:14px 10px 4px;font-size:11px;font-weight:500;letter-spacing:0.04em;color:#6B6258">AVULSOS</p>
+<button style="display:flex;align-items:center;gap:8px;height:34px;padding:0 10px;border:0;border-radius:10px;background:transparent;font:inherit;font-size:14px;color:#26211C;text-align:left">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 20c2 1 4 1 6 0s4-1 6 0 4 1 6 0M4 17l-1-5h18l-2 5M7 12V7h8l3 5M10 7V4"/></svg>Cruzeiros fevereiro<span class="num" style="margin-left:auto;font-size:12px;color:#6B6258">11</span></button>
+<button style="display:flex;align-items:center;gap:8px;height:34px;padding:0 10px;border:0;border-radius:10px;background:transparent;font:inherit;font-size:14px;color:#26211C;text-align:left">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>FLN → SSA (Boipeba)<span class="num" style="margin-left:auto;font-size:12px;color:#6B6258">1</span></button>
+<div style="margin-top:auto;display:flex;align-items:center;gap:8px;padding:10px;font-size:12px;color:#6B6258">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Próxima checagem às 15h30</div>
+</aside>
+
+<main style="flex:1;min-width:0;overflow:hidden;padding:28px 40px;box-sizing:border-box">
+<div style="max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:24px">
+
+<section style="position:relative;height:150px;border-radius:16px;overflow:hidden;background:#E7C9A0">
+<div aria-hidden="true" style="position:absolute;right:120px;bottom:42px;width:120px;height:60px;border-radius:120px 120px 0 0;background:#D9895B"></div>
+<div aria-hidden="true" style="position:absolute;left:0;right:0;bottom:0;height:42px;background:#1F6B73"></div>
+<div style="position:absolute;left:24px;top:22px">
+<h1 style="margin:0;font-family:ui-serif,'New York',Georgia,serif;font-size:30px;line-height:36px;font-weight:600">ESL Rio 2027</h1>
+<p style="margin:4px 0 0;font-size:14px;color:#26211C">07 → 09/05 · playoffs na Farmasi Arena · 1 pessoa</p>
+</div>
+</section>
+
+<div style="display:flex;align-items:center;gap:12px">
+<p style="margin:0;font-size:13px;color:#6B6258">4 monitores · atualizado há 12 min · <span style="color:#2C7A57">1 caiu</span> · <span style="color:#9C4425">1 subiu</span></p>
+<button style="margin-left:auto;height:34px;padding:0 14px;border:1px solid rgba(38,33,28,0.12);border-radius:10px;background:#FFFDF9;font:inherit;font-size:14px;color:#26211C;display:flex;align-items:center;gap:6px">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Monitor</button>
+<button style="height:34px;padding:0 14px;border:0;border-radius:10px;background:#1F6B73;font:inherit;font-size:14px;font-weight:500;color:#FFFFFF;display:flex;align-items:center;gap:6px">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5"/></svg>Atualizar agora</button>
+</div>
+
+<div style="background:#FFFDF9;border:1px solid rgba(38,33,28,0.12);border-radius:16px">
+
+<a href="Monitor.dc.html" style="display:flex;align-items:center;gap:16px;padding:16px 20px;text-decoration:none;color:#26211C;border-bottom:1px solid rgba(38,33,28,0.08)">
+<div style="flex:1;min-width:0"><p class="num" style="margin:0;font-size:22px;line-height:28px;font-weight:600;letter-spacing:0.02em">FLN → GIG</p>
+<p style="margin:2px 0 0;font-size:13px;color:#6B6258">06 → 10/05 · Gol · direto · sai 04h35</p></div>
+<span class="num" style="font-size:12px;font-weight:600;padding:3px 8px;border-radius:6px;background:#E3F1E9;color:#2C7A57">↓ caiu R$ 40</span>
+<div style="text-align:right;width:110px"><p class="num" style="margin:0;font-size:22px;line-height:28px;font-weight:600">R$ 740</p><p style="margin:0;font-size:11px;color:#6B6258">por pessoa</p></div></a>
+
+<a href="Monitor.dc.html" style="display:flex;align-items:center;gap:16px;padding:16px 20px;text-decoration:none;color:#26211C;border-bottom:1px solid rgba(38,33,28,0.08)">
+<div style="flex:1;min-width:0"><p class="num" style="margin:0;font-size:22px;line-height:28px;font-weight:600;letter-spacing:0.02em">FLN → SDU</p>
+<p style="margin:2px 0 0;font-size:13px;color:#6B6258">06 → 10/05 · LATAM · 1 parada em CGH</p></div>
+<span class="num" style="font-size:12px;font-weight:600;padding:3px 8px;border-radius:6px;background:#F7E4DA;color:#9C4425">↑ subiu R$ 12</span>
+<div style="text-align:right;width:110px"><p class="num" style="margin:0;font-size:22px;line-height:28px;font-weight:600">R$ 735</p><p style="margin:0;font-size:11px;color:#6B6258">por pessoa</p></div></a>
+
+<a href="Monitor.dc.html" style="display:flex;align-items:center;gap:16px;padding:16px 20px;text-decoration:none;color:#26211C;border-bottom:1px solid rgba(38,33,28,0.08)">
+<div style="flex:1;min-width:0"><p class="num" style="margin:0;font-size:22px;line-height:28px;font-weight:600;letter-spacing:0.02em">FLN → GIG</p>
+<p style="margin:2px 0 0;font-size:13px;color:#6B6258">07 → 10/05 · Gol · 1 parada em POA · sai 05h45</p></div>
+<span class="num" style="font-size:12px;font-weight:600;padding:3px 8px;border-radius:6px;background:#F6ECD4;color:#7E570A">abaixo de R$ 600</span>
+<div style="text-align:right;width:110px"><p class="num" style="margin:0;font-size:22px;line-height:28px;font-weight:600">R$ 595</p><p style="margin:0;font-size:11px;color:#6B6258">por pessoa</p></div></a>
+
+<div style="display:flex;align-items:center;gap:16px;padding:16px 20px;color:#26211C">
+<div style="flex:1;min-width:0"><p style="margin:0;font-size:17px;line-height:24px;font-weight:600">Hotel perto da Farmasi Arena</p>
+<p style="margin:2px 0 0;font-size:13px;color:#6B6258">06 → 10/05 · até 3 km · chega na fase 2</p></div>
+<span style="font-size:12px;color:#6B6258">em breve</span></div>
+</div>
+
+</div>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1200,"height":760}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

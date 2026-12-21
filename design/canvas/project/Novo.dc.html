@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Novo monitor</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#1F6B73}a:hover{color:#144B51}
+.num{font-variant-numeric:tabular-nums}
+</style>
+</helmet>
+<div style="width:1200px;height:760px;box-sizing:border-box;padding:24px;background:#E9E0D3;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text',system-ui,sans-serif;color:#26211C">
+<div style="position:relative;height:712px;border-radius:12px;overflow:hidden;background:#F7F2EA;box-shadow:0 12px 40px rgba(38,33,28,0.18)">
+<div aria-hidden="true" style="position:absolute;inset:0;display:flex">
+<div style="width:240px;border-right:1px solid rgba(38,33,28,0.08)"></div>
+<div style="flex:1;padding:28px 40px"><div style="max-width:760px;margin:0 auto;height:150px;border-radius:16px;background:#E7C9A0"></div></div></div>
+<div aria-hidden="true" style="position:absolute;inset:0;background:rgba(26,22,18,0.40)"></div>
+
+<form style="position:absolute;left:50%;top:56px;transform:translateX(-50%);width:520px;box-sizing:border-box;padding:24px;border-radius:16px;background:#FFFDF9;box-shadow:0 12px 40px rgba(38,33,28,0.18);display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;align-items:center"><h1 style="margin:0;font-size:17px;line-height:24px;font-weight:600">Novo monitor</h1>
+<button type="button" aria-label="Fechar" style="margin-left:auto;width:32px;height:32px;border:0;border-radius:8px;background:transparent;color:#6B6258">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+
+<div style="display:flex;gap:2px;background:#F2EBE1;border-radius:10px;padding:3px">
+<button type="button" style="flex:1;height:30px;border:0;border-radius:8px;background:#FFFDF9;font:inherit;font-size:13px;font-weight:600;color:#26211C;box-shadow:0 1px 2px rgba(38,33,28,0.12)">Passagem</button>
+<button type="button" style="flex:1;height:30px;border:0;border-radius:8px;background:transparent;font:inherit;font-size:13px;color:#6B6258">Cruzeiro</button>
+<button type="button" disabled style="flex:1;height:30px;border:0;border-radius:8px;background:transparent;font:inherit;font-size:13px;color:#B5ACA1">Hotel · em breve</button></div>
+
+<div style="display:flex;gap:12px;position:relative">
+<label style="flex:1;display:flex;flex-direction:column;gap:4px;font-size:12px;color:#6B6258">De
+<input value="Florianópolis · FLN" style="height:40px;box-sizing:border-box;padding:0 12px;border:1px solid rgba(38,33,28,0.12);border-radius:10px;background:#FFFDF9;font:inherit;font-size:14px;color:#26211C"></label>
+<label style="flex:1;display:flex;flex-direction:column;gap:4px;font-size:12px;color:#6B6258">Para
+<input value="rio" style="height:40px;box-sizing:border-box;padding:0 12px;border:1px solid #1F6B73;border-radius:10px;background:#FFFDF9;font:inherit;font-size:14px;color:#26211C;outline:2px solid rgba(31,107,115,0.25);outline-offset:1px"></label>
+
+<div role="listbox" style="position:absolute;left:calc(50% + 6px);right:0;top:68px;z-index:2;padding:6px;border-radius:12px;background:#FFFDF9;border:1px solid rgba(38,33,28,0.12);box-shadow:0 4px 16px rgba(38,33,28,0.10)">
+<div role="option" aria-selected="true" style="display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;background:rgba(38,33,28,0.05)"><span style="flex:1;font-size:14px"><b>Rio</b> de Janeiro · todos</span><span style="font-size:12px;font-weight:600;color:#6B6258">RIO</span></div>
+<div role="option" style="display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px"><span style="flex:1;font-size:14px"><b>Rio</b> · Galeão</span><span style="font-size:12px;font-weight:600;color:#6B6258">GIG</span></div>
+<div role="option" style="display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px"><span style="flex:1;font-size:14px"><b>Rio</b> · Santos Dumont</span><span style="font-size:12px;font-weight:600;color:#6B6258">SDU</span></div>
+<div role="option" style="display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px"><span style="flex:1;font-size:14px"><b>Rio</b> Branco</span><span style="font-size:12px;font-weight:600;color:#6B6258">RBR</span></div>
+</div></div>
+
+<div style="display:flex;gap:12px">
+<label style="flex:1;display:flex;flex-direction:column;gap:4px;font-size:12px;color:#6B6258">Ida
+<input value="06/05/2027 ± 1 dia" style="height:40px;box-sizing:border-box;padding:0 12px;border:1px solid rgba(38,33,28,0.12);border-radius:10px;background:#FFFDF9;font:inherit;font-size:14px;color:#26211C"></label>
+<label style="flex:1;display:flex;flex-direction:column;gap:4px;font-size:12px;color:#6B6258">Volta
+<input value="10/05/2027" style="height:40px;box-sizing:border-box;padding:0 12px;border:1px solid rgba(38,33,28,0.12);border-radius:10px;background:#FFFDF9;font:inherit;font-size:14px;color:#26211C"></label>
+<label style="width:96px;display:flex;flex-direction:column;gap:4px;font-size:12px;color:#6B6258">Pessoas
+<input value="1" style="height:40px;box-sizing:border-box;padding:0 12px;border:1px solid rgba(38,33,28,0.12);border-radius:10px;background:#FFFDF9;font:inherit;font-size:14px;color:#26211C"></label></div>
+
+<div style="display:flex;gap:12px">
+<label style="flex:1;display:flex;flex-direction:column;gap:4px;font-size:12px;color:#6B6258">Me avisa abaixo de (por pessoa)
+<input placeholder="R$ 680 · opcional" style="height:40px;box-sizing:border-box;padding:0 12px;border:1px solid rgba(38,33,28,0.12);border-radius:10px;background:#FFFDF9;font:inherit;font-size:14px;color:#26211C"></label>
+<label style="flex:1;display:flex;flex-direction:column;gap:4px;font-size:12px;color:#6B6258">Dentro da viagem
+<select style="height:40px;box-sizing:border-box;padding:0 10px;border:1px solid rgba(38,33,28,0.12);border-radius:10px;background:#FFFDF9;font:inherit;font-size:14px;color:#26211C"><option>ESL Rio 2027</option><option>Avulso</option></select></label></div>
+
+<p style="margin:0;font-size:12px;color:#6B6258">Checa a cada 2 horas. Só avisa quando o preço mexe.</p>
+<div style="display:flex;gap:8px;justify-content:flex-end">
+<button type="button" style="height:36px;padding:0 16px;border:1px solid rgba(38,33,28,0.12);border-radius:10px;background:#FFFDF9;font:inherit;font-size:14px;color:#26211C">Cancelar</button>
+<button type="submit" style="height:36px;padding:0 16px;border:0;border-radius:10px;background:#1F6B73;font:inherit;font-size:14px;font-weight:500;color:#FFFFFF">Salvar e buscar</button></div>
+</form>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1200,"height":760}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Notificações do Mac</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+.num{font-variant-numeric:tabular-nums}
+</style>
+</helmet>
+<div style="width:440px;height:420px;box-sizing:border-box;padding:24px;background:#5B6E78;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text',system-ui,sans-serif;color:#1D1D1F;display:flex;flex-direction:column;gap:16px">
+
+<p style="margin:0;font-size:11px;font-weight:500;letter-spacing:0.04em;color:#FFFFFF">QUANDO UM PREÇO MEXE</p>
+<div style="display:flex;gap:12px;padding:14px;border-radius:18px;background:rgba(246,246,246,0.92);box-shadow:0 8px 24px rgba(0,0,0,0.18)">
+<div aria-hidden="true" style="width:38px;height:38px;flex-shrink:0;border-radius:9px;background:#F7F2EA;position:relative;overflow:hidden"><span style="position:absolute;left:9px;top:12px;width:20px;height:10px;border-radius:20px 20px 0 0;background:#D9895B"></span><span style="position:absolute;left:0;right:0;bottom:0;height:16px;background:#1F6B73"></span></div>
+<div style="flex:1;min-width:0">
+<div style="display:flex"><p style="margin:0;font-size:13px;font-weight:600;flex:1">Viagens</p><span style="font-size:12px;color:#6E6E73">agora</span></div>
+<p class="num" style="margin:2px 0 0;font-size:13px;font-weight:600">FLN → GIG caiu R$ 40: R$ 740</p>
+<p style="margin:2px 0 0;font-size:13px;line-height:18px;color:#3A3A3C">ESL Rio 2027 · 06 → 10/05 · Gol direto. Faltam R$ 60 pro seu limite.</p>
+</div></div>
+
+<p style="margin:8px 0 0;font-size:11px;font-weight:500;letter-spacing:0.04em;color:#FFFFFF">RESUMO DIÁRIO, ÀS 9H</p>
+<div style="display:flex;gap:12px;padding:14px;border-radius:18px;background:rgba(246,246,246,0.92);box-shadow:0 8px 24px rgba(0,0,0,0.18)">
+<div aria-hidden="true" style="width:38px;height:38px;flex-shrink:0;border-radius:9px;background:#F7F2EA;position:relative;overflow:hidden"><span style="position:absolute;left:9px;top:12px;width:20px;height:10px;border-radius:20px 20px 0 0;background:#D9895B"></span><span style="position:absolute;left:0;right:0;bottom:0;height:16px;background:#1F6B73"></span></div>
+<div style="flex:1;min-width:0">
+<div style="display:flex"><p style="margin:0;font-size:13px;font-weight:600;flex:1">Viagens · resumo</p><span style="font-size:12px;color:#6E6E73">9h00</span></div>
+<p style="margin:2px 0 0;font-size:13px;font-weight:600">Ontem: 2 caíram, 1 subiu, 19 iguais</p>
+<p style="margin:2px 0 0;font-size:13px;line-height:18px;color:#3A3A3C">Maior queda: Costa Diadema 27/02, R$ 79. Toque pra ver o resumo.</p>
+</div></div>
+
+<p style="margin:auto 0 0;font-size:12px;line-height:17px;color:#FFFFFF">Se nada mudou, não chega notificação nenhuma. Clicar abre o monitor (ou o Resumo 24h) no app.</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":440,"height":420}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

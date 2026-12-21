@@ -1,0 +1,68 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Viagens",
+  "version": "0.1.0",
+  "identifier": "com.adriano.viagens",
+  "build": {
+    "beforeDevCommand": "pnpm dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "pnpm build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "Viagens",
+        "width": 1100,
+        "height": 720,
+        "minWidth": 900,
+        "minHeight": 600,
+        "label": "main",
+        "visible": false
+      },
+      {
+        "label": "tray",
+        "url": "index.html?tray=1",
+        "width": 360,
+        "height": 560,
+        "resizable": false,
+        "decorations": false,
+        "alwaysOnTop": true,
+        "skipTaskbar": true,
+        "visible": false,
+        "title": "Viagens"
+      }
+    ],
+    "security": {
+      "csp": null,
+      "assetProtocol": {
+        "enable": true,
+        "scope": [
+          "$APPDATA/capas/**"
+        ]
+      }
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "app"
+    ],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "resources": {
+      "../worker/flights.py": "worker/flights.py",
+      "../worker/cruises.py": "worker/cruises.py",
+      "../worker/hotels.py": "worker/hotels.py",
+      "../worker/common.py": "worker/common.py"
+    },
+    "macOS": {
+      "signingIdentity": "-"
+    }
+  }
+}

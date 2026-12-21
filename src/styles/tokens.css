@@ -1,0 +1,96 @@
+/* Gerado por scripts/tokens-to-css.mjs a partir de design/project/tokens.json. Nao editar. */
+:root {
+  --page: #F7F2EA;
+  --surface: #FFFDF9;
+  --fill-1: #F2EBE1;
+  --fill-2: #E9E0D3;
+  --text: #26211C;
+  --text-muted: #6B6258;
+  --text-placeholder: #8E8479;
+  --text-disabled: #B5ACA1;
+  --on-primary: #FFFFFF;
+  --border: #26211C1F;
+  --border-hover: #26211C3D;
+  --divider: #26211C14;
+  --tint-hover-soft: #26211C0A;
+  --tint-selected: #1F6B731A;
+  --tint-pressed: #26211C14;
+  --primary: #1F6B73;
+  --primary-hover: #195C63;
+  --primary-pressed: #144B51;
+  --focus: #1F6B73;
+  --price-down: #2C7A57;
+  --price-down-bg: #E3F1E9;
+  --price-up: #9C4425;
+  --price-up-bg: #F7E4DA;
+  --price-limit: #7E570A;
+  --price-limit-bg: #F6ECD4;
+  --danger: #B23A2E;
+  --danger-bg: #F8E3E0;
+  --sand: #E7C9A0;
+  --sunset: #D9895B;
+  --overlay: #1A161266;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-full: 999px;
+  --shadow: 0 4px 16px rgba(38,33,28,0.10);
+  --shadow-strong: 0 12px 40px rgba(38,33,28,0.18);
+  --sidebar-width: 240px;
+  --content-max: 760px;
+  --menubar-width: 360px;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+  --font-serif: ui-serif, "New York", Georgia, serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #171512;
+    --surface: #211E1A;
+    --fill-1: #2A2621;
+    --fill-2: #34302A;
+    --text: #F2ECE4;
+    --text-muted: #B3A99D;
+    --text-placeholder: #80776D;
+    --text-disabled: #615A52;
+    --on-primary: #0F2224;
+    --border: #F2ECE41F;
+    --border-hover: #F2ECE440;
+    --divider: #F2ECE414;
+    --tint-hover-soft: #F2ECE40D;
+    --tint-selected: #4FA7AE29;
+    --tint-pressed: #F2ECE41A;
+    --primary: #4FA7AE;
+    --primary-hover: #63B5BB;
+    --primary-pressed: #3D9097;
+    --focus: #63B5BB;
+    --price-down: #5CB88C;
+    --price-down-bg: #1C3328;
+    --price-up: #E3845F;
+    --price-up-bg: #3A231A;
+    --price-limit: #E2B354;
+    --price-limit-bg: #372B12;
+    --danger: #E7766A;
+    --danger-bg: #3B1E1A;
+    --sand: #8A6A43;
+    --sunset: #B86B42;
+    --overlay: #00000099;
+  }
+}
+
+.t-trip-title { font-family: var(--font-serif); font-size: 30px; line-height: 36px; font-weight: 600; }
+.t-trip-title-sm { font-family: var(--font-serif); font-size: 20px; line-height: 26px; font-weight: 600; }
+.t-route { font-family: var(--font-sans); font-size: 26px; line-height: 30px; font-weight: 600; letter-spacing: 0.02em; }
+.t-price { font-family: var(--font-sans); font-size: 22px; line-height: 28px; font-weight: 600; }
+.t-price-sm { font-family: var(--font-sans); font-size: 15px; line-height: 20px; font-weight: 600; }
+.t-title { font-family: var(--font-sans); font-size: 17px; line-height: 24px; font-weight: 600; }
+.t-body { font-family: var(--font-sans); font-size: 14px; line-height: 20px; font-weight: 400; }
+.t-small { font-family: var(--font-sans); font-size: 13px; line-height: 18px; font-weight: 400; }
+.t-caption { font-family: var(--font-sans); font-size: 11px; line-height: 14px; font-weight: 500; letter-spacing: 0.04em; }

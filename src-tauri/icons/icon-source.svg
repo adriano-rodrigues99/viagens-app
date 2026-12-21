@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#21717A"/><stop offset="1" stop-color="#185A61"/>
+    </linearGradient>
+  </defs>
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#bg)"/>
+  <!-- airplane tail fin rising out of the boat: flight + cruise in one mark -->
+  <path d="M598 262 H682 L692 600 H360 Z" fill="#F7F2EA"/>
+  <path d="M598 262 H682 L685 322 H562 Z" fill="#D9895B"/>
+  <!-- paper boat hull -->
+  <path d="M276 470 L512 600 L748 470 L660 706 H364 Z" fill="#D9895B"/>
+  <path d="M748 470 L660 706 H600 Z" fill="#C2724A"/>
+  <path d="M276 470 L364 706 H424 Z" fill="#E39D74"/>
+  <rect x="300" y="742" width="424" height="16" rx="8" fill="#E7C9A0"/>
+</svg>

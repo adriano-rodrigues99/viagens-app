@@ -1,0 +1,33 @@
+<!-- @dsCard height=288 -->
+<style>
+  html, body { margin: 0; background: var(--page); }
+  .cover { position: relative; width: 960px; height: 288px; overflow: hidden; background: var(--page); }
+  svg { position: absolute; left: 0; top: 0; }
+  .ocean { fill: var(--primary); }
+  .sand { fill: var(--sand); }
+  .sunset { fill: var(--sunset); }
+  .ink { fill: var(--text); }
+  .route { fill: none; stroke: var(--page); stroke-width: 2; stroke-dasharray: 2 8; stroke-linecap: round; }
+  .text { position: absolute; left: 40px; bottom: 40px; max-width: 440px; }
+  .name { font-family: ui-serif, "New York", Georgia, serif; font-weight: 600; font-size: 100px; line-height: .92; color: var(--text); margin: 0; }
+  .tag { font-family: -apple-system, system-ui, sans-serif; font-size: 14px; line-height: 20px; color: var(--text-muted); margin: 8px 0 0; }
+</style>
+<div class="cover">
+  <svg width="960" height="288" viewBox="0 0 960 288" aria-hidden="true">
+    <!--
+      blocos: primary (oceano) 224×288 sangrando à direita · sand 192×112 radius-lg · sunset meio-disco r=72 · text (grafite) 64×64 radius-lg
+      arranjo: horizonte — areia embaixo com o sol se pondo sobre ela, o mar em faixa alta à direita, um bloco escuro pequeno no alto como contrapeso
+      padrão: motivo literal (sol / horizonte / trajeto): meio-disco do pôr do sol e uma rota pontilhada em arco sobre o mar, porque o app é sobre trajetos e clima de viagem
+      escalas: gaps space-6 (24); cantos radius-lg (16); pontilhado com passo space-2 (8)
+    -->
+    <rect class="sand"   x="520" y="176" width="192" height="112" rx="16"/>
+    <path class="sunset" d="M 544 176 A 72 72 0 0 1 688 176 Z"/>
+    <rect class="ink"    x="648" y="24"  width="64"  height="64"  rx="16"/>
+    <rect class="ocean"  x="736" y="0"   width="224" height="288"/>
+    <path class="route"  d="M 760 256 Q 848 40 936 120"/>
+  </svg>
+  <div class="text">
+    <p class="name">Viagens</p>
+    <p class="tag">Passagem e cruzeiro no radar, sem barulho: só avisa quando o preço mexe.</p>
+  </div>
+</div>

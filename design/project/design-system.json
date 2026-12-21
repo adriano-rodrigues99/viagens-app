@@ -1,0 +1,25 @@
+{
+ "v": 3,
+ "layout": "files",
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-14T17:08:18Z"
+ },
+ "title": "Viagens",
+ "namespace": "Viagens",
+ "libraries": [],
+ "sections": {},
+ "groups": [],
+ "assetGroups": {},
+ "blobs": {},
+ "docs": {
+  "readme": "project/README.md",
+  "sections": []
+ },
+ "lastChange": {
+  "by": "Adriano",
+  "at": "2026-12-14T17:08:18Z",
+  "via": "Claude Code",
+  "note": "Fundações: cores claro/escuro, tipo, espaço, cantos, sombra, layout, movimento e regras de interação"
+ }
+}

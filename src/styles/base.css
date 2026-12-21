@@ -1,0 +1,26 @@
+html, body, #root { height: 100%; margin: 0; }
+:root {
+  --dur-fast: 120ms;
+  --dur-med: 220ms;
+  --dur-slow: 360ms;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+}
+body {
+  font-family: var(--font-sans);
+  background: var(--page);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  /* app de Mac: texto da interface não seleciona (botão direito marcava o nome da viagem) */
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: default;
+}
+input, textarea, [contenteditable] { -webkit-user-select: text; user-select: text; cursor: auto; }
+.num { font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+}

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Monitor aberto</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#1F6B73}a:hover{color:#144B51}
+.num{font-variant-numeric:tabular-nums}
+</style>
+</helmet>
+<div style="width:1200px;height:760px;box-sizing:border-box;padding:24px;background:#E9E0D3;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text',system-ui,sans-serif;color:#26211C">
+<div style="height:712px;display:flex;flex-direction:column;border-radius:12px;overflow:hidden;background:#F7F2EA;box-shadow:0 12px 40px rgba(38,33,28,0.18)">
+
+<header style="display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid rgba(38,33,28,0.08)">
+<div style="display:flex;gap:8px" aria-hidden="true"><span style="width:12px;height:12px;border-radius:999px;background:#E0675A"></span><span style="width:12px;height:12px;border-radius:999px;background:#E3B341"></span><span style="width:12px;height:12px;border-radius:999px;background:#5FB55C"></span></div>
+<a href="Main.dc.html" style="margin-left:12px;display:flex;align-items:center;gap:4px;font-size:14px;text-decoration:none">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>ESL Rio 2027</a>
+<button style="margin-left:auto;height:34px;padding:0 14px;border:1px solid rgba(38,33,28,0.12);border-radius:10px;background:#FFFDF9;font:inherit;font-size:14px;color:#26211C">Editar</button>
+<button style="height:34px;padding:0 14px;border:0;border-radius:10px;background:#1F6B73;font:inherit;font-size:14px;font-weight:500;color:#FFFFFF;display:flex;align-items:center;gap:6px">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5"/></svg>Atualizar agora</button>
+</header>
+
+<div style="flex:1;display:flex;gap:24px;padding:24px 40px;min-height:0">
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;align-items:flex-end;gap:16px">
+<div style="flex:1"><h1 class="num" style="margin:0;font-size:26px;line-height:30px;font-weight:600;letter-spacing:0.02em">FLN → GIG</h1>
+<p style="margin:4px 0 0;font-size:14px;color:#6B6258">Florianópolis → Rio (Galeão) · ida 06/05, volta 10/05 · 1 pessoa</p></div>
+<div style="text-align:right"><p class="num" style="margin:0;font-size:30px;line-height:36px;font-weight:600">R$ 740</p>
+<p class="num" style="margin:0;font-size:13px;color:#2C7A57;font-weight:600">↓ caiu R$ 40 desde ontem</p></div>
+</div>
+
+<section style="background:#FFFDF9;border:1px solid rgba(38,33,28,0.12);border-radius:16px;padding:16px 20px">
+<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+<p style="margin:0;font-size:13px;font-weight:600">Menor preço por dia</p>
+<div style="margin-left:auto;display:flex;gap:2px;background:#F2EBE1;border-radius:8px;padding:2px">
+<button style="height:26px;padding:0 10px;border:0;border-radius:6px;background:transparent;font:inherit;font-size:12px;color:#6B6258">7 dias</button>
+<button style="height:26px;padding:0 10px;border:0;border-radius:6px;background:#FFFDF9;font:inherit;font-size:12px;color:#26211C;box-shadow:0 1px 2px rgba(38,33,28,0.12)">30 dias</button>
+<button style="height:26px;padding:0 10px;border:0;border-radius:6px;background:transparent;font:inherit;font-size:12px;color:#6B6258">Tudo</button></div></div>
+<svg width="100%" height="200" viewBox="0 0 640 200" role="img" aria-label="Preço caiu de R$ 860 para R$ 740 em 30 dias">
+<g stroke="rgba(38,33,28,0.08)"><line x1="40" x2="640" y1="20" y2="20"/><line x1="40" x2="640" y1="80" y2="80"/><line x1="40" x2="640" y1="140" y2="140"/></g>
+<g font-size="11" fill="#6B6258" font-family="-apple-system,system-ui,sans-serif"><text x="0" y="24">R$ 900</text><text x="0" y="84">R$ 800</text><text x="0" y="144">R$ 700</text>
+<text x="40" y="196">14/11</text><text x="320" y="196">29/11</text><text x="600" y="196">hoje</text></g>
+<line x1="40" x2="640" y1="152" y2="152" stroke="#7E570A" stroke-dasharray="4 4"/><text x="560" y="168" font-size="11" fill="#7E570A" font-family="-apple-system,system-ui,sans-serif">limite R$ 680</text>
+<polyline fill="none" stroke="#1F6B73" stroke-width="2" stroke-linejoin="round" points="40,56 80,50 120,62 160,44 200,56 240,68 280,62 320,74 360,80 400,86 440,74 480,92 520,98 560,86 600,104"/>
+<circle cx="600" cy="104" r="5" fill="#1F6B73" stroke="#FFFDF9" stroke-width="2"/>
+</svg>
+</section>
+
+<section style="background:#FFFDF9;border:1px solid rgba(38,33,28,0.12);border-radius:16px">
+<p style="margin:0;padding:14px 20px 6px;font-size:13px;font-weight:600">Opções de hoje</p>
+<div style="display:flex;align-items:center;gap:12px;padding:10px 20px;border-top:1px solid rgba(38,33,28,0.08);font-size:14px">
+<span style="flex:1">Gol · direto · 04h35 → 06h00</span><span class="num" style="font-weight:600">R$ 740</span><a href="https://www.google.com/travel/flights" style="font-size:13px">Abrir</a></div>
+<div style="display:flex;align-items:center;gap:12px;padding:10px 20px;border-top:1px solid rgba(38,33,28,0.08);font-size:14px">
+<span style="flex:1">Azul · 1 parada em VCP · 06h10 → 10h25</span><span class="num" style="font-weight:600">R$ 812</span><a href="https://www.google.com/travel/flights" style="font-size:13px">Abrir</a></div>
+<div style="display:flex;align-items:center;gap:12px;padding:10px 20px;border-top:1px solid rgba(38,33,28,0.08);font-size:14px">
+<span style="flex:1">LATAM · 1 parada em GRU · 09h40 → 13h55</span><span class="num" style="font-weight:600">R$ 868</span><a href="https://www.google.com/travel/flights" style="font-size:13px">Abrir</a></div>
+</section>
+</div>
+
+<aside style="width:260px;flex-shrink:0;display:flex;flex-direction:column;gap:8px">
+<p style="margin:0 0 4px;font-size:11px;font-weight:500;letter-spacing:0.04em;color:#6B6258">MUDANÇAS</p>
+<div style="padding:10px 12px;border-radius:10px;background:#FFFDF9;border:1px solid rgba(38,33,28,0.12)"><p class="num" style="margin:0;font-size:14px;font-weight:600;color:#2C7A57">↓ R$ 780 → R$ 740</p><p style="margin:2px 0 0;font-size:12px;color:#6B6258">hoje 13h30 · Gol direto</p></div>
+<div style="padding:10px 12px;border-radius:10px;background:#FFFDF9;border:1px solid rgba(38,33,28,0.12)"><p class="num" style="margin:0;font-size:14px;font-weight:600;color:#9C4425">↑ R$ 765 → R$ 780</p><p style="margin:2px 0 0;font-size:12px;color:#6B6258">ontem 21h30</p></div>
+<div style="padding:10px 12px;border-radius:10px;background:#FFFDF9;border:1px solid rgba(38,33,28,0.12)"><p class="num" style="margin:0;font-size:14px;font-weight:600;color:#2C7A57">↓ R$ 798 → R$ 765</p><p style="margin:2px 0 0;font-size:12px;color:#6B6258">12/12 09h30</p></div>
+<p style="margin:4px 0 0;font-size:12px;color:#6B6258">Checagens sem mudança não aparecem aqui. 41 checagens desde 14/11.</p>
+<div style="margin-top:auto;padding:12px;border-radius:10px;background:#F2EBE1;font-size:13px;line-height:18px">
+<p style="margin:0;font-weight:600">Aviso abaixo de R$ 680</p>
+<p style="margin:2px 0 0;color:#6B6258">Faltam R$ 60. Notifica toda vez que o preço mexer.</p></div>
+</aside>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1200,"height":760}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

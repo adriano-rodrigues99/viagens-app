@@ -1,0 +1,78 @@
+{
+ "itineraryTiles": [
+  {
+   "cruiseId": "DI03270324_ITJ03A09",
+   "shipName": "Costa Diadema",
+   "departureDate": "2027-03-24T00:00:00Z",
+   "arrivalDate": "2027-03-27T00:00:00Z",
+   "duration": "4",
+   "departurePortName": "Itajaí",
+   "portsList": [
+    {
+     "portName": "Itajaí",
+     "dayIndicator": "1"
+    },
+    {
+     "portName": "Santos | São Paulo",
+     "dayIndicator": "2"
+    },
+    {
+     "portName": "Ilhabela",
+     "dayIndicator": "3"
+    },
+    {
+     "portName": "Itajaí",
+     "dayIndicator": "4"
+    }
+   ]
+  },
+  {
+   "cruiseId": "DI03271208_ITJ03A0B",
+   "shipName": "Costa Diadema",
+   "departureDate": "2027-12-08T00:00:00Z",
+   "arrivalDate": "2027-12-11T00:00:00Z",
+   "duration": "4",
+   "departurePortName": "Itajaí",
+   "portsList": [
+    {
+     "portName": "Itajaí",
+     "dayIndicator": "1"
+    },
+    {
+     "portName": "Santos | São Paulo",
+     "dayIndicator": "2"
+    },
+    {
+     "portName": "Itajaí",
+     "dayIndicator": "4"
+    }
+   ]
+  },
+  {
+   "cruiseId": "DI04271211_ITJ04A0D",
+   "shipName": "Costa Diadema",
+   "departureDate": "2027-12-11T00:00:00Z",
+   "arrivalDate": "2027-12-15T00:00:00Z",
+   "duration": "5",
+   "departurePortName": "Itajaí",
+   "portsList": [
+    {
+     "portName": "Itajaí",
+     "dayIndicator": "1"
+    },
+    {
+     "portName": "Santos | São Paulo",
+     "dayIndicator": "2"
+    },
+    {
+     "portName": "Ilhabela",
+     "dayIndicator": "3"
+    },
+    {
+     "portName": "Itajaí",
+     "dayIndicator": "5"
+    }
+   ]
+  }
+ ]
+}
