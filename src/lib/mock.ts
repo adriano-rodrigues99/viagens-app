@@ -236,7 +236,7 @@ export function mockInvoke(cmd: string, args?: unknown): unknown {
   }
   if (cmd === "get_monitor") { const id = (args as { id: number }).id; return id === 20 ? cruiseDetail : id >= 30 && id < 40 ? hotelDetail : flightDetail; }
   if (cmd === "list_standalone") return standalone;
-  if (cmd === "get_settings") return { interval_hours: 2, summary_hour: 9, last_round_at: new Date(Date.now() - 30 * 60000).toISOString(), open_at_login: true, telegram_notify: true };
+  if (cmd === "get_settings") return { interval_hours: 2, summary_hour: 9, last_round_at: new Date(Date.now() - 30 * 60000).toISOString(), open_at_login: true, telegram_notify: true, home_airport: q.has("semorigem") ? null : "GRU" };
   if (cmd === "get_summary") return summary;
   if (cmd === "get_telegram") return telegram;
   if (cmd === "set_telegram_token") { const t = String(a.token ?? ""); Object.assign(telegram, { token_tail: t ? t.slice(-4) : null, state: t ? "ok" : "off", bot: t ? "@viagens_bot" : null, chat: null }); return null; }

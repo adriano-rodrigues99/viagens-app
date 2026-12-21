@@ -22,8 +22,10 @@ export const isCruiseQuery = (q: string) => /^cruzeiros?(\s|$)/i.test(q.trim());
 const airportsOf = (p: Place) => (CITY_AIRPORTS[p.code] ?? []).map(place).filter((x): x is Place => !!x);
 
 /** ⌘K: cria monitor a partir do texto ("floripa rio"), acha os que já existem e roda ações. */
-export default function CommandPalette({ sidebar, initialQuery = "", onCreate, onOpen, onRefreshAll, onNewTrip, onClose }: {
+export default function CommandPalette({ sidebar, home, initialQuery = "", onCreate, onOpen, onRefreshAll, onNewTrip, onClose }: {
   sidebar: Sidebar | null;
+  /** origem dos Ajustes: "rio" sozinho vira home → RIO */
+  home?: string | null;
   initialQuery?: string;
   onCreate: (init: NewMonitorInitial) => void;
   onOpen: (monitorId: number) => void;
@@ -49,7 +51,7 @@ export default function CommandPalette({ sidebar, initialQuery = "", onCreate, o
   const n = norm(q);
   const hotelPlace = hotelQuery(q);
   const cruise = isCruiseQuery(q);
-  const route = n && !hotelPlace && !cruise ? parseRoute(q) : null;
+  const route = n && !hotelPlace && !cruise ? parseRoute(q, home) : null;
   const items: Item[] = [];
   if (hotelPlace) items.push({
     key: "c-hotel", group: "CRIAR", run: () => onCreate({ kind: "hotel", place: hotelPlace }),
@@ -65,11 +67,11 @@ export default function CommandPalette({ sidebar, initialQuery = "", onCreate, o
       <div className="palette-text"><p className="palette-title strong">Monitorar cruzeiro</p><p className="palette-sub">MSC e Costa · por cabine</p></div>
     </>,
   });
-  const create = (from: Place, to: Place, sub: string, main = false) => items.push({
-    key: `c-${to.code}`, group: "CRIAR", run: () => onCreate({ from: from.code, to: to.code }),
+  const create = (from: Place | null, to: Place, sub: string, main = false) => items.push({
+    key: `c-${to.code}`, group: "CRIAR", run: () => onCreate(from ? { from: from.code, to: to.code } : { to: to.code }),
     body: <>
       <Plus size={18} strokeWidth={1.5} className={main ? "palette-plus" : "muted"} aria-hidden />
-      <div className="palette-text"><p className={`num palette-title${main ? " strong" : ""}`}>Monitorar {from.code} → {to.code}</p><p className="palette-sub">{sub}</p></div>
+      <div className="palette-text"><p className={`num palette-title${main ? " strong" : ""}`}>Monitorar {from ? `${from.code} → ` : "voo para "}{to.code}</p><p className="palette-sub">{sub}</p></div>
     </>,
   });
   if (route) {
@@ -79,8 +81,8 @@ export default function CommandPalette({ sidebar, initialQuery = "", onCreate, o
     create(from, to, `${from.city} → ${to.city}${detail ? ` · ${detail}` : ""}`, true);
     airports.forEach((a) => create(from, a, `só ${shortName(a)}`));
   } else if (n && !hotelPlace && !cruise) {
-    const fln = place("FLN")!;
-    search(q, 4).filter((p) => p !== fln).forEach((p, i) => create(fln, p, p.kind === "city" ? `${p.city} · todos` : `${p.city} · ${shortName(p)}`, i === 0));
+    const origin = home ? place(home) ?? null : null;
+    search(q, 4).filter((p) => p !== origin).forEach((p, i) => create(origin, p, p.kind === "city" ? `${p.city} · todos` : `${p.city} · ${shortName(p)}`, i === 0));
   }
   if (n) {
     const codes = route ? [route.to, ...airportsOf(route.to)].map((p) => `${route.from.code} → ${p.code}`) : [];

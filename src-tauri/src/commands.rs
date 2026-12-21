@@ -97,6 +97,9 @@ pub struct Settings {
     /// "Mandar avisos no Telegram": ligado por padrão.
     #[serde(default = "on")]
     pub telegram_notify: bool,
+    /// Aeroporto ou cidade de origem (código): sugerido nos voos novos e no "/novo <destino>". Vazio = sem.
+    #[serde(default)]
+    pub home_airport: Option<String>,
 }
 
 fn on() -> bool { true }
@@ -519,7 +522,8 @@ pub fn settings(c: &Connection) -> Result<Settings> {
     Ok(Settings { interval_hours: get("interval_hours", 2)?, summary_hour: get("summary_hour", 9)?,
                   last_round_at: db::get_setting(c, "last_round_at")?,
                   open_at_login: db::get_setting(c, "open_at_login")?.is_none_or(|v| v != "0"),
-                  telegram_notify: db::get_setting(c, telegram::K_NOTIFY)?.is_none_or(|v| v != "0") })
+                  telegram_notify: db::get_setting(c, telegram::K_NOTIFY)?.is_none_or(|v| v != "0"),
+                  home_airport: db::get_setting(c, K_HOME)?.filter(|v| !v.is_empty()) })
 }
 
 pub fn save_settings(c: &Connection, s: &Settings) -> Result<()> {
@@ -529,8 +533,15 @@ pub fn save_settings(c: &Connection, s: &Settings) -> Result<()> {
     db::set_setting(c, "interval_hours", &s.interval_hours.to_string())?;
     db::set_setting(c, "summary_hour", &s.summary_hour.to_string())?;
     db::set_setting(c, "open_at_login", if s.open_at_login { "1" } else { "0" })?;
+    match s.home_airport.as_deref().map(str::trim).filter(|v| !v.is_empty()) {
+        Some(code) if crate::places::place(code).is_none() => return Err(anyhow!("Não conheço o aeroporto {code}.")),
+        Some(code) => db::set_setting(c, K_HOME, code)?,
+        None => { c.execute("DELETE FROM settings WHERE key=?", [K_HOME])?; }
+    }
     db::set_setting(c, telegram::K_NOTIFY, if s.telegram_notify { "1" } else { "0" })
 }
+
+pub const K_HOME: &str = "home_airport";
 
 // ---- comandos Tauri ----
 
@@ -816,6 +827,23 @@ mod tests {
         let s: Settings = serde_json::from_value(json!({"interval_hours": 3, "summary_hour": 9})).unwrap();
         save_settings(&c, &s).unwrap();
         assert_eq!(settings(&c).unwrap().last_round_at.as_deref(), Some("2026-12-14T15:30:00-03:00"));
+    }
+
+    #[test]
+    fn home_airport_saves_clears_and_rejects_unknown() {
+        let c = db::test_db();
+        assert_eq!(settings(&c).unwrap().home_airport, None);
+        let s = |h: Option<&str>| Settings { home_airport: h.map(String::from), ..settings(&c).unwrap() };
+        save_settings(&c, &s(Some("GRU"))).unwrap();
+        assert_eq!(settings(&c).unwrap().home_airport.as_deref(), Some("GRU"));
+        assert!(save_settings(&c, &s(Some("XXX"))).is_err());
+        assert_eq!(settings(&c).unwrap().home_airport.as_deref(), Some("GRU"));
+        save_settings(&c, &s(None)).unwrap();
+        assert_eq!(settings(&c).unwrap().home_airport, None);
+        // quem já tinha voos ganha a origem mais usada na migração 008
+        let old = db::seeded_db();
+        old.execute_batch(include_str!("../migrations/008_home_airport.sql")).unwrap();
+        assert_eq!(db::get_setting(&old, K_HOME).unwrap().as_deref(), Some("FLN"));
     }
 
     #[test]

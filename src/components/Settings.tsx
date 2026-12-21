@@ -1,7 +1,9 @@
 import { X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { clearTelegramChat, getTelegram, setSettings, setTelegramToken, type Settings as SettingsData, type TelegramInfo } from "../lib/api";
+import { place } from "../lib/places";
 import Modal from "./Modal";
+import PlaceInput from "./PlaceInput";
 
 const INTERVALS = [1, 2, 4, 6];
 
@@ -45,6 +47,11 @@ export default function Settings({ initial, onClose, onSaved }: { initial: Setti
               {Array.from({ length: 24 }, (_, h) => <option key={h} value={h}>{h}h</option>)}
             </select>
           </div>
+        </div>
+        <div className="field">
+          <PlaceInput label="Aeroporto de origem" value={place(s.home_airport ?? "") ?? null}
+            onChange={(p) => set({ ...s, home_airport: p?.code ?? null })} />
+          <p className="t-small muted">Já vem preenchido nos voos novos. Com ele, dá pra digitar só o destino no ⌘K e no /novo do Telegram.</p>
         </div>
         <label className="check">
           <input type="checkbox" checked={s.open_at_login} onChange={(e) => set({ ...s, open_at_login: e.target.checked })} />

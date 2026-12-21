@@ -44,7 +44,8 @@ export function search(q: string, limit = 6): Place[] {
   return out.slice(0, limit);
 }
 
-export function parseRoute(q: string): { from: Place; to: Place } | null {
+/** "floripa rio" → FLN, RIO; só o destino sai de `home` (a origem dos Ajustes) e, sem ela, não vira rota. */
+export function parseRoute(q: string, home?: string | null): { from: Place; to: Place } | null {
   const words = norm(q).split(/\s+/).filter(Boolean);
   const found: Place[] = [];
   for (let i = 0; i < words.length; ) {
@@ -55,7 +56,7 @@ export function parseRoute(q: string): { from: Place; to: Place } | null {
     found.push(hit);
     i = j;
   }
-  const [from, to] = found.length === 1 ? [byCode.get("FLN")!, found[0]] : found;
+  const [from, to] = found.length === 1 ? [home ? byCode.get(home) : undefined, found[0]] : found;
   // "floripa" sozinho é a própria origem: falta o destino
-  return found.length <= 2 && from !== to ? { from, to } : null;
+  return from && found.length <= 2 && from !== to ? { from, to } : null;
 }

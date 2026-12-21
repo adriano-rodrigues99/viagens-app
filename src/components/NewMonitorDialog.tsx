@@ -31,7 +31,7 @@ function initial(monitor?: Monitor, init: NewMonitorInitial = {}) {
   const p: P = monitor?.params ?? {};
   return {
     kind: monitor?.kind ?? init.kind ?? "flight",
-    from: place(p.origin ?? init.from ?? "FLN") ?? null,
+    from: place(p.origin ?? init.from ?? "") ?? null,
     to: (place(p.destination ?? init.to ?? "") ?? null) as Place | null,
     period: !!p.window,
     depart: p.depart ?? "", ret: p.return ?? "", flex: p.flex_days ?? 0,

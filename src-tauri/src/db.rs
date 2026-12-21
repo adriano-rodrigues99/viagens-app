@@ -8,7 +8,7 @@ use std::path::Path;
 const MIGRATIONS: &[&str] = &[include_str!("../migrations/001_init.sql"), include_str!("../migrations/002_checks_lines_ok.sql"),
     include_str!("../migrations/003_seed.sql"), include_str!("../migrations/004_params_changed_at.sql"),
     include_str!("../migrations/005_trip_cover.sql"), include_str!("../migrations/006_backfill_trip_cover.sql"),
-    include_str!("../migrations/007_bought_and_trip_limit.sql"),
+    include_str!("../migrations/007_bought_and_trip_limit.sql"), include_str!("../migrations/008_home_airport.sql"),
 ];
 
 pub const COVERS: [&str; 6] = ["praia", "montanha", "cidade", "neve", "mar", "campo"];
@@ -396,7 +396,7 @@ mod tests {
         drop(open(&f).unwrap());
         let c = open(&f).unwrap();
         let v: i64 = c.query_row("PRAGMA user_version", [], |r| r.get(0)).unwrap();
-        assert_eq!(v, 7);
+        assert_eq!(v, 8);
         drop(c);
         for e in ["", "-wal", "-shm"] { let _ = std::fs::remove_file(format!("{}{e}", f.display())); }
     }

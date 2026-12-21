@@ -123,6 +123,7 @@ export interface Settings {
   /** só leitura, RFC 3339 */ last_round_at?: string | null;
   open_at_login: boolean;
   /** "Mandar avisos no Telegram" */ telegram_notify?: boolean;
+  /** Código do aeroporto ou cidade de origem; sugerido nos voos novos. */ home_airport?: string | null;
 }
 /** Estado do bot: token salvo (só os 4 últimos), conexão e conversa vinculada. */
 export interface TelegramInfo {

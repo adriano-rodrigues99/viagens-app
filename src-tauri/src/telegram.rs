@@ -48,7 +48,7 @@ pub const HELP: &str = "Comandos:
 /apagar <id>";
 
 const PRIVATE: &str = "Este bot é particular.";
-const NOVO_USO: &str = "Não entendi a rota. Exemplos: /novo floripa rio · /novo FLN GIG · /novo bogotá (sai de Florianópolis)";
+const NOVO_USO: &str = "Não entendi a rota. Exemplos: /novo floripa rio · /novo FLN GIG. Pra mandar só o destino (/novo bogotá), escolha o aeroporto de origem nos Ajustes do app.";
 
 fn owner(c: &Connection) -> Result<Option<i64>> {
     Ok(db::get_setting(c, K_CHAT)?.and_then(|v| v.parse().ok()))
@@ -120,7 +120,7 @@ pub fn handle_command(c: &Connection, text: &str) -> Result<Reply> {
                 Reply { msg: Msg::text(format!("{}: {title}", if paused { "Pausado" } else { "Retomado" })), effect: Effect::Reload }
             }
         },
-        "/novo" => match places::parse_route(arg) {
+        "/novo" => match places::parse_route(arg, db::get_setting(c, commands::K_HOME)?.as_deref()) {
             None => reply(NOVO_USO),
             Some((from, to)) => {
                 let today = chrono::Local::now().date_naive();
@@ -545,9 +545,11 @@ mod tests {
         let today = chrono::Local::now().date_naive().to_string();
         assert!(m.params["window"]["from"].as_str().unwrap() > today.as_str());
         assert!(m.params["window"]["to"].as_str().unwrap() > m.params["window"]["from"].as_str().unwrap());
-        for bad in ["/novo", "/novo xyzzy", "/novo floripa"] {
+        for bad in ["/novo", "/novo xyzzy", "/novo floripa", "/novo bogota"] { // bogotá sozinho: sem origem nos Ajustes
             assert_eq!(handle_command(&c, bad).unwrap(), reply(NOVO_USO));
         }
+        db::set_setting(&c, commands::K_HOME, "GRU").unwrap();
+        assert!(handle_command(&c, "/novo bogota").unwrap().msg.text.starts_with("Monitorando GRU → BOG"));
     }
 
     #[test]

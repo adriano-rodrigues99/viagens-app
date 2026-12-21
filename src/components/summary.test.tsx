@@ -97,6 +97,18 @@ describe("Settings", () => {
     expect(api.setSettings).toHaveBeenCalledWith({ interval_hours: 4, summary_hour: 9, last_round_at: null, open_at_login: false });
   });
 
+  it("aeroporto de origem: escolhe na lista e salva o código", async () => {
+    const onSaved = vi.fn();
+    render(<Settings initial={{ interval_hours: 2, summary_hour: 9, last_round_at: null, open_at_login: true, home_airport: "FLN" }} onClose={() => {}} onSaved={onSaved} />);
+    const input = screen.getByLabelText("Aeroporto de origem");
+    expect(input).toHaveValue("Florianópolis · FLN");
+    fireEvent.change(input, { target: { value: "GRU" } });
+    fireEvent.keyDown(input, { key: "Enter" });
+    fireEvent.click(screen.getByRole("button", { name: "Salvar" }));
+    await vi.waitFor(() => expect(onSaved).toHaveBeenCalled());
+    expect(api.setSettings).toHaveBeenCalledWith(expect.objectContaining({ home_airport: "GRU" }));
+  });
+
   it("Telegram: salva o token, mostra o bot, pede /start e troca a conversa", async () => {
     const tg = vi.mocked(api.getTelegram);
     render(<Settings initial={{ interval_hours: 2, summary_hour: 9, last_round_at: null, open_at_login: true }} onClose={() => {}} onSaved={() => {}} />);

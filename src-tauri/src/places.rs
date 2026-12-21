@@ -61,8 +61,8 @@ pub fn place(code: &str) -> Option<&'static Place> {
     index().iter().find(|e| e.p.code == code).map(|e| &e.p)
 }
 
-/// "floripa rio" -> (FLN, RIO); só o destino sai de FLN.
-pub fn parse_route(q: &str) -> Option<(&'static Place, &'static Place)> {
+/// "floripa rio" -> (FLN, RIO); só o destino sai da origem dos Ajustes (sem ela: None).
+pub fn parse_route(q: &str, home: Option<&str>) -> Option<(&'static Place, &'static Place)> {
     let n = norm(q);
     let words: Vec<&str> = n.split(' ').filter(|w| !w.is_empty()).collect();
     let mut found = vec![];
@@ -73,7 +73,7 @@ pub fn parse_route(q: &str) -> Option<(&'static Place, &'static Place)> {
         i = j;
     }
     let (from, to) = match found.as_slice() {
-        [to] => (place("FLN")?, *to),
+        [to] => (place(home?)?, *to),
         [from, to] => (*from, *to),
         _ => return None,
     };
@@ -85,7 +85,7 @@ mod tests {
     use super::*;
 
     fn codes(q: &str) -> Option<(String, String)> {
-        parse_route(q).map(|(a, b)| (a.code.clone(), b.code.clone()))
+        parse_route(q, Some("FLN")).map(|(a, b)| (a.code.clone(), b.code.clone()))
     }
 
     #[test]
@@ -105,5 +105,9 @@ mod tests {
         assert_eq!(codes("xyzzy"), None);
         assert_eq!(codes("floripa"), None);
         assert_eq!(codes(""), None);
+        // só o destino: sai da origem dos Ajustes; sem ela não dá pra montar a rota
+        assert_eq!(parse_route("bogota", Some("GRU")).map(|(a, b)| (a.code.as_str(), b.code.as_str())), Some(("GRU", "BOG")));
+        assert!(parse_route("bogota", None).is_none());
+        assert!(parse_route("floripa rio", None).is_some());
     }
 }

@@ -36,7 +36,7 @@ O app não é assinado pela Apple, então o Mac bloqueia na primeira vez. Abra o
 ## O que ele faz
 
 - **Viagens com tudo junto.** Crie uma viagem e coloque nela os voos, a hospedagem e o cruzeiro. O total da viagem soma o mais barato de cada parte, e você pode pedir um aviso quando o total ficar abaixo de um valor.
-- **Passagens.** Busca no Google Flights e no Kiwi, com datas fixas ou uma janela de dias, quantos dias de viagem e quantas pessoas.
+- **Passagens.** Busca no Google Flights e no Kiwi, com datas fixas ou uma janela de dias, quantos dias de viagem e quantas pessoas. Escolha seu aeroporto de origem nos Ajustes e digite só o destino.
 - **Hospedagem.** Busca no Google Hotels com o preço de cada site (Booking, Hoteis.com, Airbnb, site do hotel…). Dá para filtrar por site, tipo, preço máximo por noite e cancelamento grátis, e ordenar pela distância de um ponto de referência.
 - **Cruzeiros.** Busca na MSC e na Costa, com o preço por cabine e o roteiro de cada navio num mapa.
 - **Gráfico do menor preço.** Passe o mouse para ver o dia, o preço e quanto mudou desde o dia anterior.

@@ -138,7 +138,7 @@ export default function App() {
   const next = settings && proximaChecagem(settings.last_round_at, settings.interval_hours);
   const open = (v: View) => { setBack(null); setView(v); };
   const newMonitor = (initial: NewMonitorInitial = {}) =>
-    setModal({ type: "monitor", initial: { tripId: view?.type === "trip" ? view.id : null, ...initial } });
+    setModal({ type: "monitor", initial: { tripId: view?.type === "trip" ? view.id : null, from: settings?.home_airport ?? undefined, ...initial } });
 
   // ---- menus da viagem e do monitor (⋯ e botão direito) ----
   const fail = (e: unknown) => console.error(e);
@@ -246,7 +246,7 @@ export default function App() {
       )}
       {modal?.type === "palette" && (
         <CommandPalette
-          sidebar={sidebar} initialQuery={modal.q} onClose={() => setModal(null)}
+          sidebar={sidebar} home={settings?.home_airport} initialQuery={modal.q} onClose={() => setModal(null)}
           onCreate={newMonitor}
           onOpen={(id) => { setModal(null); setBack(view); setView({ type: "monitor", id }); }}
           onRefreshAll={() => { setModal(null); refresh().catch(console.error); }}

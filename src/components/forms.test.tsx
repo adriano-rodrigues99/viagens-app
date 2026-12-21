@@ -12,7 +12,7 @@ vi.mock("../lib/api", () => ({
   getTrip: vi.fn(),
   getMonitor: vi.fn(),
   listStandalone: vi.fn(() => Promise.resolve([])),
-  getSettings: vi.fn(() => Promise.resolve({ interval_hours: 2, summary_hour: 9, last_round_at: null })),
+  getSettings: vi.fn(() => Promise.resolve({ interval_hours: 2, summary_hour: 9, last_round_at: null, home_airport: "FLN" })),
   onCheckStarted: vi.fn(() => Promise.resolve(() => {})),
   onCheckFinished: vi.fn(() => Promise.resolve(() => {})),
   onRoundFinished: vi.fn(() => Promise.resolve(() => {})),
@@ -62,7 +62,7 @@ describe("NewMonitorDialog", () => {
 
   it("salva passagem com datas fixas na viagem escolhida", async () => {
     const onSaved = vi.fn();
-    dialog({ initial: { to: "RIO", tripId: 1 }, onSaved });
+    dialog({ initial: { from: "FLN", to: "RIO", tripId: 1 }, onSaved });
     type("Ida", "2027-05-06");
     type("Volta", "2027-05-10");
     type("Me avisa abaixo de (por pessoa)", "R$ 680");
@@ -75,7 +75,7 @@ describe("NewMonitorDialog", () => {
   });
 
   it("período manda window e durations (padrão 6, 7, 8)", async () => {
-    dialog({ initial: { to: "BOG" } });
+    dialog({ initial: { from: "FLN", to: "BOG" } });
     fireEvent.click(screen.getByRole("button", { name: "Período" }));
     type("Período de", "2027-03-01");
     type("Até", "2027-05-31");
@@ -197,6 +197,19 @@ describe("⌘K", () => {
     fireEvent.keyDown(window, { key: "k", metaKey: true });
     fireEvent.click(screen.getByRole("option", { name: "Novo monitor de hospedagem" }));
     expect(screen.getByRole("button", { name: "Hospedagem" })).toHaveAttribute("aria-pressed", "true");
+  });
+
+  it("sem origem nos Ajustes: 'rio' vira 'voo para RIO' e o De fica vazio", async () => {
+    vi.mocked(api.getSettings).mockResolvedValueOnce({ interval_hours: 2, summary_hour: 9, last_round_at: null, open_at_login: true });
+    render(<App />);
+    await screen.findByText("Pra onde você quer ir?");
+    fireEvent.keyDown(window, { key: "k", metaKey: true });
+    const input = screen.getByRole("combobox", { name: "Buscar" });
+    fireEvent.change(input, { target: { value: "rio" } });
+    expect(screen.getAllByRole("option")[0]).toHaveTextContent("Monitorar voo para RIO");
+    fireEvent.keyDown(input, { key: "Enter" });
+    expect(screen.getByLabelText("De")).toHaveValue("");
+    expect(screen.getByLabelText("Para")).toHaveValue("Rio de Janeiro · RIO");
   });
 
   it("Ações: Atualizar tudo chama refresh de todos; Esc fecha", async () => {

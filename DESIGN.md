@@ -61,6 +61,7 @@ Nenhuma marca existente; tudo abaixo é proposta (assumed) até o Adriano aprova
 - 2026-12-15 — Total da viagem no topo: tudo que foi comprado + o mais barato de cada tipo (passagem, cruzeiro, hospedagem). Monitores do mesmo tipo são alternativas e não se somam; com um tipo só e nada comprado o painel some (repetiria a linha). É o total do grupo, não por pessoa. Aviso opcional pelo total em Editar viagem, só com todos os tipos com preço.
 - 2026-12-15 — Marcar como comprado (menu do monitor): guarda o total pago e para de buscar. Na hospedagem dá pra escolher o hotel reservado e seguir de olho só nele (mesmas datas); avisa se ficar mais barato que o pago. Vem ligado quando há cancelamento grátis.
 - 2026-12-17 — Hover no gráfico de preço: linha vertical no ponto mais perto do mouse e caixinha com dia (dia da semana), preço, quanto mudou desde o ponto anterior (verde/vermelho) e distância do limite. Setas ← → fazem o mesmo pelo teclado. A caixinha vira pro lado esquerdo na parte direita do gráfico.
+- 2026-12-21 — Aeroporto de origem nos Ajustes (campo de lugar, igual ao "De"), logo abaixo do intervalo, com uma linha de ajuda. Sem origem, o ⌘K mostra "Monitorar voo para X" e o formulário abre com o "De" vazio, em vez de assumir Florianópolis.
 
 ## Open questions
 - O nome "Viagens" é provisório.

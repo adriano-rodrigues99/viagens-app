@@ -15,8 +15,9 @@ test("search", () => {
 test("parseRoute", () => {
   const r = parseRoute("floripa rio")!;
   expect([r.from.code, r.to.code]).toEqual(["FLN", "RIO"]);
-  const b = parseRoute("bogota")!;
-  expect([b.from.code, b.to.code]).toEqual(["FLN", "BOG"]);
+  const b = parseRoute("bogota", "GRU")!;
+  expect([b.from.code, b.to.code]).toEqual(["GRU", "BOG"]);
+  expect(parseRoute("bogota")).toBeNull(); // só o destino, sem origem nos Ajustes
   const s = parseRoute("são paulo bogota")!;
   expect([s.from.code, s.to.code]).toEqual(["SAO", "BOG"]);
   expect(parseRoute("xyzzy")).toBeNull();
